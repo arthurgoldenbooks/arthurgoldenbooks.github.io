@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://arthurgolden.github.io/sitemap.xml
