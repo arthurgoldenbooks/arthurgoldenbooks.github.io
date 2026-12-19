@@ -98,6 +98,13 @@ nav { flex-wrap: nowrap; }
 a:hover .book3d .inner { transform: rotateY(0) rotateX(0) translateY(-8px); }
 .cover, .card { width: 100%; aspect-ratio: 4 / 5; border-radius: 3px 10px 10px 3px; }
 .cover { object-fit: cover; }
+.ribbon { position: absolute; z-index: 3; top: 14px; right: -6px; background: #E0402E; color: #fff; font: 700 13px/1 var(--sans); padding: 8px 12px; border-radius: 6px 6px 0 6px; box-shadow: 0 6px 14px -4px rgba(0, 0, 0, .4); }
+.ribbon::after { content: ""; position: absolute; right: 0; bottom: -6px; border: 3px solid #9C2A1E; border-bottom-color: transparent; border-right-color: transparent; }
+.bookhead .ribbon { font-size: 16px; padding: 10px 16px; }
+.announce { position: relative; z-index: 60; display: block; background: #E0402E; color: #fff; text-align: center; font-weight: 700; font-size: 15px; padding: 10px 16px; text-decoration: none; }
+.announce span { text-decoration: underline; text-underline-offset: 3px; }
+.announce:hover { background: #C9372A; }
+.head p.soon, p.soon { display: inline-block; color: var(--theme); margin-top: 8px; background: #fff; color: var(--theme); font-weight: 700; border-radius: 999px; padding: 12px 22px; }
 .card { display: flex; align-items: center; justify-content: center; padding: 18px; text-align: center; background: linear-gradient(160deg, color-mix(in srgb, var(--theme) 80%, #fff), var(--theme)); color: #fff; font: 26px/1.1 Chewy, cursive; }
 
 /* collections */
