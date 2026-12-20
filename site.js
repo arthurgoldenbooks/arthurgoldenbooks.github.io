@@ -46,6 +46,10 @@ document.documentElement.classList.add('js');
     });
     if (sel) sel.addEventListener('change', () => { st.o = sel.value; apply(); });
     apply();
+    if (st.c !== 'all') {   // on a phone the chips scroll sideways: bring the chosen one into sight
+      const on = finder.querySelector('button[aria-pressed="true"][data-c]'), row = on.parentElement;
+      row.scrollLeft = on.offsetLeft - row.offsetLeft - 16;
+    }
   }
 
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
