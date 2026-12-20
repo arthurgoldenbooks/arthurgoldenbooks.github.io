@@ -22,7 +22,11 @@ h2 { font-size: clamp(34px, 4vw, 50px); }
 h3 { font-size: clamp(26px, 2.4vw, 32px); }
 p { margin: 0 0 1em; }
 .wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 var(--gut); }
-.band { padding: clamp(64px, 8vw, 120px) 0; }
+.band { padding: clamp(56px, 7vw, 96px) 0; }
+/* one rhythm: two bands of the same colour share one gap, and the band right under a page head starts close to it */
+.band:not(.mist) + .band:not(.mist), .band.mist + .band.mist { padding-top: 0; }
+.band.first { padding-top: 32px; padding-bottom: clamp(48px, 6vw, 80px); }
+.band.first:last-child { padding-bottom: clamp(56px, 7vw, 96px); }
 .band.mist { background: var(--mist) var(--grain); }
 .head-row h2::after, .points h2::after { content: ""; display: block; width: 96px; height: 12px; margin-top: 12px; background: var(--squiggle) no-repeat; }
 .lead { font-size: clamp(20px, 1.7vw, 23px); line-height: 1.5; color: var(--soft); max-width: 34em; }
@@ -242,13 +246,34 @@ h3.group { font-size: clamp(26px, 2.4vw, 32px); margin: 56px 0 28px; color: var(
 .points p:nth-of-type(4) { --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231E2A33' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z'/%3E%3C/svg%3E"); }
 
 
-/* filter on the books page */
-.chips { display: none; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
-.chips + .shelf { margin-top: 40px; }
-.chips .lbl { font: 18px/1 var(--display); color: var(--mute); min-width: 64px; }
-.js .chips { display: flex; }
-.chips button { font: 19px/1 var(--display); min-height: 44px; padding: 0 18px; border-radius: 10px; border: 2px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
-.chips button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+/* the finder on the books page */
+.finder { display: none; gap: 14px; margin: 0 0 40px; padding: 20px 22px; background: #fff; border: 1px solid var(--line); border-radius: 18px; }
+.js .finder { display: grid; }
+.finder .row { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: start; gap: 8px 12px; }
+.finder .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.finder .lbl { font: 18px/1 var(--display); color: var(--mute); padding-top: 13px; }
+.finder button { display: inline-flex; align-items: center; gap: 8px; font: 18px/1 var(--display); min-height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; white-space: nowrap; }
+.finder button:hover { border-color: var(--theme, var(--ink)); }
+.finder button .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--theme); flex: none; }
+.finder button .n { font-size: 16px; color: var(--mute); }
+.finder button.later { border-style: dashed; }
+.finder button[aria-pressed="true"] { background: var(--theme, var(--ink)); border-color: var(--theme, var(--ink)); border-style: solid; color: #fff; }
+.finder button[aria-pressed="true"] .n { color: #fff; opacity: .85; }
+.finder button[aria-pressed="true"] .dot { background: #fff; }
+.finder .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid var(--line); padding-top: 14px; }
+.finder .count { font: 21px/1 var(--display); margin: 0; }
+.finder .sort { font: 18px/1 var(--display); color: var(--mute); display: inline-flex; align-items: center; gap: 10px; }
+.finder select { font: 18px/1 var(--display); color: var(--ink); min-height: 44px; padding: 0 14px; border-radius: 10px; border: 2px solid var(--line); background: #fff; cursor: pointer; }
+.later-note { --theme: var(--ink); text-align: center; padding: 48px 24px; border-radius: 18px; background: var(--theme); color: #fff; }
+.later-note h2 { margin: 0 0 10px; color: #fff; }
+.later-note p { margin: 0 auto; max-width: 560px; font-size: 20px; }
+.later-note[hidden], .empty[hidden] { display: none; }
+@media (max-width: 600px) {
+  .finder { padding: 16px; }
+  .finder .row { grid-template-columns: minmax(0, 1fr); }
+  .finder .lbl { padding-top: 0; }
+  .finder .row.colls .opts { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 0 16px 6px; scrollbar-width: thin; }
+}
 .shelf li[hidden] { display: none; }
 
 .note { background: #FFF3C4; border-bottom: 2px dashed var(--gold-deep); padding: 8px 16px; text-align: center; margin: 0; position: relative; z-index: 60; font-size: 16px; }

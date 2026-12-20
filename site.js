@@ -13,16 +13,39 @@ document.documentElement.classList.add('js');
     items.forEach(e => seen.observe(e));
   } else items.forEach(e => e.classList.add('in'));
 
-  for (const bar of document.querySelectorAll('.chips')) {
-    const list = document.querySelector(bar.dataset.for);
-    bar.addEventListener('click', ev => {
+  // the finder on the books page: a collection, on sale or coming soon, and an order; ?collection= in the address
+  const finder = document.querySelector('.finder');
+  if (finder) {
+    const list = document.querySelector(finder.dataset.for), items = [...list.children];
+    const st = { c: 'all', s: 'all', o: 'release' };
+    const asked = new URLSearchParams(location.search).get('collection');
+    if (asked && [...finder.querySelectorAll('[data-c]')].some(b => b.dataset.c === asked)) st.c = asked;
+    const sel = finder.querySelector('select[data-o]');
+    const apply = () => {
+      for (const b of finder.querySelectorAll('[data-c]')) b.setAttribute('aria-pressed', b.dataset.c === st.c);
+      for (const b of finder.querySelectorAll('[data-st]')) b.setAttribute('aria-pressed', b.dataset.st === st.s);
+      let n = 0;
+      for (const li of items) {
+        li.hidden = !((st.c === 'all' || li.dataset.c === st.c) && (st.s === 'all' || li.dataset.st === st.s));
+        if (!li.hidden) n++;
+      }
+      items.slice().sort((x, y) => x.dataset[st.o] - y.dataset[st.o]).forEach(li => list.append(li));
+      let note = false;
+      for (const p of document.querySelectorAll('.later-note')) { p.hidden = !(n === 0 && p.dataset.c === st.c); note ||= !p.hidden; }
+      const none = document.querySelector('.empty.none'); if (none) none.hidden = n > 0 || note;
+      list.hidden = n === 0;
+      finder.querySelector('.count').textContent = n === 0 ? 'No books out yet' : n + (n === 1 ? ' book' : ' books');
+      const url = new URL(location.href);
+      st.c === 'all' ? url.searchParams.delete('collection') : url.searchParams.set('collection', st.c);
+      history.replaceState(null, '', url);
+    };
+    finder.addEventListener('click', ev => {
       const b = ev.target.closest('button'); if (!b) return;
-      for (const o of bar.querySelectorAll('button')) o.setAttribute('aria-pressed', o === b);
-      if (b.dataset.s) {
-        const k = b.dataset.s;
-        [...list.children].sort((x, y) => x.dataset[k] - y.dataset[k]).forEach(li => list.append(li));
-      } else for (const li of list.children) li.hidden = b.dataset.c !== 'all' && li.dataset.c !== b.dataset.c;
+      if (b.dataset.c) st.c = b.dataset.c; else if (b.dataset.st) st.s = b.dataset.st;
+      apply();
     });
+    if (sel) sel.addEventListener('change', () => { st.o = sel.value; apply(); });
+    apply();
   }
 
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
