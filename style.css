@@ -2,7 +2,7 @@
 @font-face { font-family: Garamond; src: url(/fonts/EBGaramond-Regular.ttf); font-display: swap; }
 @font-face { font-family: Garamond; src: url(/fonts/EBGaramond-Italic.ttf); font-style: italic; font-display: swap; }
 :root {
-  --snow: #FBFAF7; --mist: #EDF2F6; --ink: #1E2A33; --soft: #4A5763; --mute: #6F7B86; --line: #DCE3E9;
+  --snow: #FBFAF7; --mist: #EDF2F6; --ink: #1E2A33; --soft: #4A5763; --mute: #56626D; --line: #DCE3E9;
   --gold: #F2B544; --gold-deep: #B97A12; --blue: #2F6FB3; --theme: var(--blue);
   --display: Chewy, "Comic Sans MS", cursive; --text: Garamond, Georgia, "Times New Roman", serif;
   --ease: cubic-bezier(.2, .8, .2, 1);
@@ -76,8 +76,8 @@ body.dark-top header.site:not(.scrolled) :is(.brand, nav a) { color: #fff; }
 /* book covers */
 .shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 42vw), 1fr)); gap: 48px 32px; padding: 0; margin: 0; list-style: none; }
 .shelf a { display: block; color: var(--ink); text-decoration: none; }
-.shelf .meta { display: block; margin-top: 18px; font-style: italic; font-size: 17px; color: var(--mute); }
-.shelf .title { display: block; font: 23px/1.1 var(--display); margin-top: 2px; }
+.shelf .tag.meta { margin: 20px 0 0; }
+.shelf .title { display: block; font: 23px/1.1 var(--display); margin-top: 10px; }
 .shelf a:hover .title { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 3px; text-underline-offset: 5px; }
 .book3d { perspective: 1000px; display: block; }
 .book3d .inner { position: relative; transform: rotateY(var(--ry, -10deg)) rotateX(var(--rx, 2deg)); transition: transform .5s var(--ease); border-radius: 2px 8px 8px 2px; box-shadow: 12px 16px 26px -10px rgba(30, 42, 51, .45); }
@@ -86,7 +86,7 @@ a:hover .book3d .inner, a.book3d:hover .inner { transform: rotateY(0) rotateX(0)
 .cover, .card { width: 100%; aspect-ratio: 4 / 5; border-radius: 2px 8px 8px 2px; }
 .cover { object-fit: cover; }
 .card { display: flex; align-items: center; justify-content: center; padding: 18px; text-align: center; background: var(--theme); color: #fff; font: 26px/1.1 var(--display); }
-.ribbon { position: absolute; z-index: 3; top: 14px; right: -6px; background: #D9412E; color: #fff; font: 16px/1 var(--display); padding: 8px 12px; border-radius: 4px 4px 0 4px; box-shadow: 0 4px 10px -3px rgba(0, 0, 0, .4); }
+.ribbon { position: absolute; z-index: 3; top: 14px; right: -6px; background: #C63726; color: #fff; font: 16px/1 var(--display); padding: 8px 12px; border-radius: 4px 4px 0 4px; box-shadow: 0 4px 10px -3px rgba(0, 0, 0, .4); }
 .ribbon::after { content: ""; position: absolute; right: 0; bottom: -6px; border: 3px solid #8E2619; border-bottom-color: transparent; border-right-color: transparent; }
 .bookhead .ribbon { font-size: 19px; padding: 10px 16px; }
 
@@ -98,7 +98,7 @@ a:hover .book3d .inner, a.book3d:hover .inner { transform: rotateY(0) rotateX(0)
 .spread .left .book3d { width: min(100%, 320px); }
 .spread .right { background: #fff; display: flex; flex-direction: column; justify-content: center; }
 .spread .right h3 { font-size: clamp(34px, 3.6vw, 48px); color: var(--ink); }
-.spread .which { font-style: italic; color: var(--mute); margin-bottom: 10px; }
+.spread .which { align-self: flex-start; }
 .spread .hook { font-size: clamp(21px, 1.8vw, 24px); line-height: 1.45; }
 .spread p.soon { color: var(--theme); }
 
@@ -107,7 +107,7 @@ a:hover .book3d .inner, a.book3d:hover .inner { transform: rotateY(0) rotateX(0)
 .collband .wrap { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px 64px; align-items: center; padding-top: clamp(56px, 7vw, 96px); padding-bottom: clamp(56px, 7vw, 96px); }
 .collband h3 { color: #fff; font-size: clamp(40px, 4.6vw, 60px); }
 .collband p { color: rgba(255, 255, 255, .92); max-width: 30em; }
-.collband .count { font-style: italic; color: rgba(255, 255, 255, .8); }
+.collband .count { margin: 4px 0 0; }
 .collband:nth-of-type(even) .fan { order: -1; }
 
 /* coloured tops of collection and book pages */
@@ -117,8 +117,8 @@ a:hover .book3d .inner, a.book3d:hover .inner { transform: rotateY(0) rotateX(0)
 .head p { color: rgba(255, 255, 255, .92); }
 .head .lead { color: rgba(255, 255, 255, .92); }
 .head a { color: #fff; }
-.crumb { font-size: 17px; margin: 0 0 18px; opacity: .9; }
-.crumb a { text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, .5); }
+.crumb { font-size: 17px; margin: 0 0 16px; color: #fff; }
+.crumb a { text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .6); text-underline-offset: 4px; }
 .fan { position: relative; height: clamp(240px, 30vw, 380px); }
 .fan img { position: absolute; left: 50%; bottom: 0; width: clamp(150px, 17vw, 230px); aspect-ratio: 4 / 5; object-fit: cover; border-radius: 2px 8px 8px 2px; box-shadow: 0 22px 40px -12px rgba(0, 0, 0, .55); transform: translateX(-50%); }
 .fan img:nth-child(2) { transform: translateX(-118%) rotate(-9deg) scale(.88); }
@@ -129,13 +129,17 @@ a:hover .book3d .inner, a.book3d:hover .inner { transform: rotateY(0) rotateX(0)
 /* book page */
 .bookhead .wrap { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
 .bookhead .book3d { max-width: 380px; width: 100%; justify-self: center; }
-.tag { display: inline-block; font-style: italic; font-size: 18px; text-decoration: none; margin-bottom: 14px; border-bottom: 1px solid rgba(255, 255, 255, .5); }
+/* labels: which collection and which book, counts. One style everywhere, never the main text */
+.tag { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 14px; border-radius: 999px; font: 17px/1.1 var(--display); text-decoration: none; margin-bottom: 16px; background: color-mix(in srgb, var(--theme) 13%, #fff); color: color-mix(in srgb, var(--theme) 78%, #000); }
+.head .tag, .collband .tag { background: rgba(255, 255, 255, .16); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35); }
+a.tag:hover { box-shadow: inset 0 0 0 2px currentColor; }
+.tag.small { min-height: 28px; padding: 3px 12px; font-size: 16px; margin: 0; }
 .hook { font-size: clamp(21px, 1.9vw, 25px); line-height: 1.45; }
 .story { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 48px 72px; align-items: start; }
 .story .text p { font-size: 20px; }
 .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: 0; }
 .facts div { background: #fff; padding: 18px 20px; }
-.facts dt { font-style: italic; font-size: 17px; color: var(--mute); }
+.facts dt { font-size: 17px; color: var(--soft); }
 .facts dd { margin: 2px 0 0; font: 24px/1.15 var(--display); color: var(--theme); }
 .question { margin-top: 32px; padding: 4px 0 4px 24px; border-left: 4px solid var(--gold); }
 .question b { display: block; font: 22px/1.1 var(--display); color: var(--ink); font-weight: normal; margin-bottom: 6px; }
@@ -173,14 +177,14 @@ p.soon, .head p.soon { display: inline-block; margin-top: 8px; background: #fff;
 .announce span { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
 .empty { text-align: center; padding: 40px 20px; border: 2px dashed var(--line); border-radius: 8px; color: var(--soft); font-size: 20px; }
 
-footer { background: var(--ink); color: #C9D2DA; padding: 72px 0 40px; font-size: 18px; }
+footer { background: var(--ink); color: #D5DCE2; padding: 72px 0 40px; font-size: 18px; }
 footer .wrap { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); gap: 32px 48px; }
 footer .brand { color: var(--gold); margin-bottom: 12px; }
 footer h4 { margin: 0 0 12px; font-size: 22px; color: #fff; }
 footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
-footer a { color: #C9D2DA; text-decoration: none; }
+footer a { color: #D5DCE2; text-decoration: none; }
 footer a:hover { color: #fff; text-decoration: underline; }
-footer .small { grid-column: 1 / -1; border-top: 1px solid rgba(255, 255, 255, .12); padding-top: 24px; font-size: 16px; color: #8D99A4; }
+footer .small { grid-column: 1 / -1; border-top: 1px solid rgba(255, 255, 255, .14); padding-top: 24px; font-size: 16px; color: #B3BDC6; }
 
 @media (max-width: 1000px) {
   .cast { grid-template-columns: repeat(3, minmax(0, 1fr)); }
