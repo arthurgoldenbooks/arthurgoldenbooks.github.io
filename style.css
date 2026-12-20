@@ -190,7 +190,9 @@ footer .small { grid-column: 1 / -1; border-top: 1px solid rgba(255, 255, 255, .
   .spread::after { display: none; }
   .collband:nth-of-type(even) .fan, .fan { order: -1; height: 260px; }
   .bookhead .book3d { max-width: 260px; }
-  .split .art { max-width: 520px; }
+  .split .art { max-width: 520px; margin: 0 auto 16%; }
+  .split .art img + img { right: -2%; bottom: -14%; width: 42%; border-width: 6px; }
+  .split .art img { transform: none; }
   footer .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   footer .about { grid-column: 1 / -1; }
 }
@@ -201,6 +203,7 @@ footer .small { grid-column: 1 / -1; border-top: 1px solid rgba(255, 255, 255, .
   body { font-size: 18px; }
   nav a { padding: 10px 10px; font-size: 18px; }
   .cast { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .cast li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .cast .pic { height: 180px; }
   .cast .pic::before { width: 130px; height: 130px; }
   .inside { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
