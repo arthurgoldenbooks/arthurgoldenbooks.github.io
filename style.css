@@ -81,6 +81,8 @@ body.dark-top header.site:not(.scrolled) :is(.brand, nav a) { color: #fff; }
 .hero .bg { will-change: transform; }
 .pup { position: relative; flex: var(--f) 1 0; display: flex; align-items: flex-end; animation: rise 1s var(--ease) both; animation-delay: calc(450ms + var(--i) * 110ms); }
 .pup + .pup { margin-left: -2.5%; }
+/* who stands in front where they overlap: Buddy, then Sunny, then Luna, Mama and Papa at the back */
+.pup { z-index: calc(10 - var(--i)); }
 .pup img { width: 100%; height: auto; max-width: none; filter: drop-shadow(0 0 1.5px rgba(90, 60, 20, .55)) drop-shadow(0 10px 14px rgba(20, 45, 25, .35)); }
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
 .ground { position: absolute; left: 0; right: 0; bottom: -1px; z-index: 1; width: 100%; height: clamp(70px, 9vw, 130px); color: var(--snow); }
@@ -112,9 +114,12 @@ a:hover .book3d .inner, a.book3d:hover .inner { transform: rotateY(-6deg) rotate
 .cover, .card { width: 100%; aspect-ratio: 4 / 5; border-radius: 2px 8px 8px 2px; }
 .cover { object-fit: cover; }
 .card { display: flex; align-items: center; justify-content: center; padding: 18px; text-align: center; background: var(--theme); color: #fff; font: 26px/1.1 var(--display); }
-.ribbon { position: absolute; z-index: 3; top: 14px; right: -6px; background: #C63726; color: #fff; font: 16px/1 var(--display); padding: 8px 12px; border-radius: 4px 4px 0 4px; box-shadow: 0 4px 10px -3px rgba(0, 0, 0, .4); }
-.ribbon::after { content: ""; position: absolute; right: 0; bottom: -6px; border: 3px solid #8E2619; border-bottom-color: transparent; border-right-color: transparent; }
+/* "Coming soon" hangs off the cover's bottom corner, clear of the title at the top and the author's name */
+.ribbon { position: absolute; z-index: 3; bottom: -12px; right: -8px; background: #C63726; color: #fff; font: 16px/1 var(--display); padding: 8px 12px; border-radius: 4px 0 4px 4px; box-shadow: 0 4px 10px -3px rgba(0, 0, 0, .4); }
+.ribbon::after { content: ""; position: absolute; right: 0; top: -6px; border: 3px solid #8E2619; border-top-color: transparent; border-right-color: transparent; }
 .bookhead .ribbon { font-size: 19px; padding: 10px 16px; }
+.shelf .ribbon { font-size: 13px; padding: 5px 8px; bottom: -16px; right: -6px; }
+.shelf .tag.meta { margin-top: 26px; }
 
 /* the newest books, in a panel over the bottom of the opening */
 .feature { position: relative; z-index: 5; margin-top: clamp(-150px, -10vw, -60px); }
