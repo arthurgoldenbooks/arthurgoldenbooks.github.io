@@ -184,6 +184,7 @@ a.tag:hover { box-shadow: inset 0 0 0 2px currentColor; }
 .facts div { background: #fff; padding: 18px 20px; }
 .facts dt { font-size: 17px; color: var(--soft); }
 .facts dd { margin: 2px 0 0; font: 24px/1.15 var(--display); color: var(--theme); }
+.story .text p.grownups { font-style: italic; }
 .question { margin-top: 32px; padding: 4px 0 4px 24px; border-left: 4px solid var(--gold); }
 .question b { display: block; font: 22px/1.1 var(--display); color: var(--ink); font-weight: normal; margin-bottom: 6px; }
 .question p { margin: 0; font-size: 21px; font-style: italic; }
