@@ -5,6 +5,44 @@ document.documentElement.classList.add('js');
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  // every link to Amazon goes to the visitor's own store, guessed from the time zone their device is set
+  // to (nothing is looked up or sent). The menu in the footer changes it. Amazon.com for everywhere else.
+  // India, Brazil and Mexico sell the Kindle edition but not KDP paperbacks, so those links stay on .com.
+  const zones = {
+    'co.uk': 'Europe/London Europe/Belfast Europe/Jersey Europe/Guernsey Europe/Isle_of_Man Europe/Dublin GB Eire',
+    'de': 'Europe/Berlin Europe/Busingen Europe/Vienna Europe/Zurich Europe/Vaduz Europe/Luxembourg',
+    'fr': 'Europe/Paris Europe/Monaco Europe/Brussels', 'es': 'Europe/Madrid Atlantic/Canary Africa/Ceuta Europe/Andorra',
+    'it': 'Europe/Rome Europe/San_Marino Europe/Vatican', 'nl': 'Europe/Amsterdam', 'co.jp': 'Asia/Tokyo Japan',
+    'in': 'Asia/Kolkata Asia/Calcutta',
+    'com.br': 'America/Sao_Paulo America/Bahia America/Fortaleza America/Recife America/Manaus America/Belem America/Cuiaba America/Campo_Grande America/Maceio America/Porto_Velho America/Rio_Branco America/Boa_Vista America/Araguaina America/Santarem America/Eirunepe America/Noronha',
+    'com.mx': 'America/Mexico_City America/Monterrey America/Tijuana America/Cancun America/Merida America/Chihuahua America/Hermosillo America/Mazatlan America/Matamoros America/Ojinaga America/Ciudad_Juarez America/Bahia_Banderas',
+    'ca': 'America/Toronto America/Vancouver America/Edmonton America/Winnipeg America/Halifax America/St_Johns America/Regina America/Montreal America/Moncton America/Whitehorse America/Yellowknife America/Iqaluit America/Glace_Bay America/Goose_Bay America/Thunder_Bay America/Nipigon America/Rainy_River America/Rankin_Inlet America/Resolute America/Cambridge_Bay America/Inuvik America/Dawson America/Dawson_Creek America/Fort_Nelson America/Creston America/Swift_Current America/Atikokan America/Blanc-Sablon'
+  };
+  const noPaper = ['in', 'com.br', 'com.mx'];
+  const picker = document.querySelector('#store'), links = document.querySelectorAll('a[href^="https://www.amazon.com/"]');
+  const paths = [...links].map(a => a.href.slice('https://www.amazon.com'.length));
+  const toStore = s => links.forEach((a, i) => {
+    a.href = 'https://www.amazon.' + (noPaper.includes(s) && 'paper' in a.dataset ? 'com' : s) + paths[i];
+  });
+  let store = '';
+  try { store = localStorage.getItem('store') || ''; } catch {}
+  if (picker && ![...picker.options].some(o => o.value === store)) store = '';
+  if (!store) {
+    let tz = '';
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch {}
+    store = tz.startsWith('Australia/') || tz === 'Pacific/Auckland' ? 'com.au'
+      : Object.keys(zones).find(k => zones[k].split(' ').includes(tz)) || 'com';
+  }
+  toStore(store);
+  if (picker) {
+    picker.value = store;
+    picker.closest('.store').hidden = false;
+    picker.addEventListener('change', () => {
+      toStore(picker.value);
+      try { localStorage.setItem('store', picker.value); } catch {}
+    });
+  }
+
   const items = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
     const seen = new IntersectionObserver(entries => {
