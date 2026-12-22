@@ -254,6 +254,14 @@ h3.group { font-size: clamp(26px, 2.4vw, 32px); margin: 56px 0 28px; color: var(
 .points p:nth-of-type(4) { --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231E2A33' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z'/%3E%3C/svg%3E"); }
 
 
+/* the questions page ("guide" in site.json) */
+.guidehead .shot { width: 100%; max-width: 400px; justify-self: center; border-radius: 8px; border: 8px solid #fff; transform: rotate(2deg); box-shadow: 0 24px 50px -24px rgba(0, 0, 0, .6); }
+.qa { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px 72px; align-items: start; }
+.qa + .qa { margin-top: clamp(48px, 6vw, 80px); }
+.qa h3 { font-size: 26px; margin: 0 0 8px; }
+.qa p { font-size: 20px; margin: 0 0 32px; max-width: 36em; }
+.qa div > p:last-child { margin-bottom: 0; }
+@media (max-width: 900px) { .qa { grid-template-columns: minmax(0, 1fr); } }
 /* the finder on the books page */
 .finder { display: none; gap: 14px; margin: 0 0 40px; padding: 20px 22px; background: #fff; border: 1px solid var(--line); border-radius: 18px; }
 .js .finder { display: grid; }
