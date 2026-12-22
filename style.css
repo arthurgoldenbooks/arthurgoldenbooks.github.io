@@ -137,12 +137,12 @@ a:hover .book3d .inner, a.book3d:hover .inner { transform: rotateY(-6deg) rotate
 
 /* the collections as full-width bands */
 .collband { position: relative; overflow: hidden; background: var(--theme); color: #fff; }
-.collband .wrap { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr); gap: 40px 64px; align-items: center; padding-top: clamp(56px, 7vw, 96px); padding-bottom: clamp(56px, 7vw, 96px); }
+.collband .wrap { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.35fr); gap: 40px 64px; align-items: center; padding-top: clamp(56px, 7vw, 96px); padding-bottom: clamp(56px, 7vw, 96px); }
 .collband h3 { color: #fff; font-size: clamp(40px, 4.6vw, 60px); }
 .collband p { color: rgba(255, 255, 255, .92); max-width: 30em; }
 .collband .count { margin: 4px 0 0; }
-.collband:nth-of-type(even) .fan { order: -1; margin-left: var(--out); margin-right: 0; }
-.collband:nth-of-type(even) .wrap { grid-template-columns: minmax(0, 1.25fr) minmax(0, .9fr); }
+.collband:nth-of-type(even) .fan { order: -1; }
+.collband:nth-of-type(even) .wrap { grid-template-columns: minmax(0, 1.35fr) minmax(0, .8fr); }
 .collband .wrap > div:not(.fan) { position: relative; z-index: 4; }
 
 /* coloured tops of collection and book pages */
@@ -154,27 +154,24 @@ a:hover .book3d .inner, a.book3d:hover .inner { transform: rotateY(-6deg) rotate
 .head a { color: #fff; }
 .crumb { font-size: 17px; margin: 0 0 16px; color: #fff; }
 .crumb a { text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .6); text-underline-offset: 4px; }
-/* the carousel reaches into the empty margin beside the page, so the books can be large */
-.fan { --out: calc(-1 * clamp(0px, (100vw - 1240px) / 2, 160px)); position: relative; height: clamp(250px, 30vw, 360px); margin-right: var(--out); container-type: inline-size; }
-.head .wrap:has(.fan) { grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr); }
+.fan { position: relative; height: clamp(250px, 30vw, 360px); container-type: inline-size; }
+.head .wrap:has(.fan) { grid-template-columns: minmax(0, .8fr) minmax(0, 1.35fr); }
 .fan:not(.still), .fan.sheets { height: auto; }
-.fan:not(.still)::before, .fan.sheets::before { content: ""; display: block; height: calc(min(230px, 25cqi) * 1.25); }
-/* the carousel: the middle book large, two on each side smaller and faded, the rest out of sight.
-   No two books overlap (the author asked for this in December 2026): four side books are all .7 of
-   the middle one (the author asked for one size), with a gap of .05 between, so all five need
-   4 widths, and a book is never wider than 25% of the carousel. --x is in the unscaled book's width. */
-.slide { --x: 0; --s: 1; position: absolute; left: 50%; bottom: 0; width: min(230px, 25cqi); aspect-ratio: 4 / 5; transform: translateX(calc(-50% + var(--x) * 100%)) scale(var(--s)); transform-origin: 50% 100%; transition: transform 1s var(--ease), opacity 1s var(--ease), filter 1s; }
+.fan:not(.still)::before, .fan.sheets::before { content: ""; display: block; height: calc(min(300px, 40cqi) * 1.25); }
+/* the carousel: the middle book large, one on each side smaller and faded, the rest out of sight.
+   No two books overlap: the side books are .7 of the middle one with a gap of .05 between, so the
+   three need 2.5 widths, and at 40% of the carousel they fill it from edge to edge (the author asked
+   for three books in December 2026). --x is in the unscaled book's width. */
+.slide { --x: 0; --s: 1; position: absolute; left: 50%; bottom: 0; width: min(300px, 40cqi); aspect-ratio: 4 / 5; transform: translateX(calc(-50% + var(--x) * 100%)) scale(var(--s)); transform-origin: 50% 100%; transition: transform 1s var(--ease), opacity 1s var(--ease), filter 1s; }
 .carousel.still:not(.sheets) .slide { width: clamp(160px, 17vw, 230px); }
 .carousel.sheets .slide { opacity: 1; filter: none; }
 .slide > img { width: 100%; height: 100%; object-fit: cover; border-radius: 2px 8px 8px 2px; box-shadow: 0 22px 40px -12px rgba(0, 0, 0, .55); }
 .slide[data-pos="0"] { z-index: 3; }
 .slide[data-pos="1"], .slide[data-pos="-1"] { --s: .7; z-index: 2; opacity: .6; filter: saturate(.75); }
-.slide[data-pos="2"], .slide[data-pos="-2"] { --s: .7; z-index: 1; opacity: .6; filter: saturate(.75); }
 .slide[data-pos="1"] { --x: .9; } .slide[data-pos="-1"] { --x: -.9; }
-.slide[data-pos="2"] { --x: 1.65; } .slide[data-pos="-2"] { --x: -1.65; }
-.slide:not([data-pos="0"]):not([data-pos="1"]):not([data-pos="-1"]):not([data-pos="2"]):not([data-pos="-2"]) { --s: .5; opacity: 0; }
-.slide[data-pos^="-"]:not([data-pos="-1"]):not([data-pos="-2"]) { --x: -2.3; }
-.slide:not([data-pos^="-"]):not([data-pos="0"]):not([data-pos="1"]):not([data-pos="2"]) { --x: 2.3; }
+.slide:not([data-pos="0"]):not([data-pos="1"]):not([data-pos="-1"]) { --s: .5; opacity: 0; }
+.slide[data-pos^="-"]:not([data-pos="-1"]) { --x: -1.5; }
+.slide:not([data-pos^="-"]):not([data-pos="0"]):not([data-pos="1"]) { --x: 1.5; }
 .curve { display: block; width: 100%; height: clamp(40px, 6vw, 80px); margin-top: calc(-1 * clamp(40px, 6vw, 80px)); position: relative; z-index: 3; color: var(--snow); }
 
 /* book page */
@@ -309,7 +306,7 @@ footer .small { grid-column: 1 / -1; border-top: 1px solid rgba(255, 255, 255, .
 @media (max-width: 900px) {
   .buybar .btn .long { display: none; }
   .head .wrap, .head .wrap:has(.fan), .bookhead .wrap, .story, .split, .collband:nth-of-type(n) .wrap { grid-template-columns: minmax(0, 1fr); }
-  .collband:nth-of-type(n) .fan, .fan { order: -1; margin-inline: calc(-1 * var(--gut)); }
+  .collband:nth-of-type(n) .fan, .fan { order: -1; }
   .fan.still:not(.sheets) { height: 260px; }
   .bookhead .book3d { max-width: 260px; }
   .split .art { max-width: 520px; margin: 0 auto 16%; }
