@@ -13,7 +13,7 @@
 }
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 84px; }
-body { margin: 0; background: var(--snow) var(--grain); color: var(--ink); font: 19px/1.62 var(--text); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+body { --lap: clamp(60px, 10vw, 150px); margin: 0; background: var(--snow) var(--grain); color: var(--ink); font: 19px/1.62 var(--text); overflow-x: clip; -webkit-font-smoothing: antialiased; }
 a { color: var(--theme); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 img { max-width: 100%; height: auto; display: block; }
 h1, h2, h3, h4 { font-family: var(--display); font-weight: normal; line-height: 1.04; margin: 0 0 .4em; color: var(--ink); letter-spacing: .005em; }
@@ -41,13 +41,14 @@ header.site { position: sticky; top: 0; z-index: 50; transition: background .3s,
 header.site.scrolled { background: rgba(251, 250, 247, .94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--line); }
 header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
 .brand { display: flex; align-items: center; gap: 12px; font: 21px/1.05 var(--display); color: var(--ink); text-decoration: none; }
-.brand img { width: 44px; height: 44px; border-radius: 50%; box-shadow: 0 0 0 2px #fff, 0 4px 10px -4px rgba(0, 0, 0, .35); }
+.brand img { flex: none; width: 44px; height: 44px; border-radius: 50%; box-shadow: 0 0 0 2px #fff, 0 4px 10px -4px rgba(0, 0, 0, .35); }
 nav { display: flex; flex-wrap: nowrap; gap: 4px; }
 nav a { white-space: nowrap; font: 19px/1 var(--display); color: var(--ink); text-decoration: none; padding: 12px 14px; border-radius: 6px; }
 nav a:hover { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 3px; text-underline-offset: 8px; }
 nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 3px; text-underline-offset: 8px; }
-.site-right { display: flex; align-items: center; gap: 8px; }
-.shop { min-height: 44px; padding: 0 18px; font-size: 18px; }
+/* the links and the button keep their width; the series name wraps instead */
+.site-right { display: flex; flex: none; align-items: center; gap: 8px; }
+.shop { white-space: nowrap; min-height: 44px; padding: 0 18px; font-size: 18px; }
 body.dark-top header.site:not(.scrolled) :is(.brand, nav a) { color: #fff; }
 
 /* buttons */
@@ -80,7 +81,9 @@ body.dark-top header.site:not(.scrolled) :is(.brand, nav a) { color: #fff; }
 .hero .intro { font-size: clamp(19px, 1.7vw, 23px); line-height: 1.4; color: #fff; max-width: 36em; margin: 0 auto; text-shadow: 0 1px 2px rgba(15, 40, 75, .75), 0 0 10px rgba(20, 55, 100, .7), 0 0 22px rgba(20, 55, 100, .5); }
 .hero .actions { justify-content: center; }
 .lineup { position: relative; display: flex; justify-content: center; align-items: flex-end; width: min(100%, 760px); margin: clamp(28px, 4vw, 48px) auto 0; padding-bottom: clamp(26px, 3vw, 44px); }
-.hero.featured .lineup { padding-bottom: clamp(90px, 12vw, 180px); }
+/* the family stands on the top edge of the "Latest releases" panel: the space under their paws is what the
+   panel covers (--lap, also in .feature), less 2px so the paws meet the edge */
+.hero.featured .lineup { padding-bottom: calc(var(--lap) - 2px); }
 .hero .sun { position: absolute; z-index: 1; top: -18%; right: -8%; width: 60vw; height: 60vw; max-width: 900px; max-height: 900px; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, rgba(255, 236, 170, .55), rgba(255, 220, 140, .18) 35%, transparent 65%); }
 .hero .bg { will-change: transform; }
 .pup { position: relative; flex: var(--f) 1 0; display: flex; align-items: flex-end; animation: rise 1s var(--ease) both; animation-delay: calc(450ms + var(--i) * 110ms); }
@@ -126,7 +129,7 @@ a:hover .book3d .inner, a.book3d:hover .inner { transform: rotateY(-6deg) rotate
 .shelf .tag.meta { margin-top: 26px; }
 
 /* the newest books, in a panel over the bottom of the opening */
-.feature { position: relative; z-index: 5; margin-top: clamp(-150px, -10vw, -60px); }
+.feature { position: relative; z-index: 5; margin-top: calc(-1 * var(--lap)); }
 .panel { background: #fff; border-radius: 18px; padding: clamp(28px, 4vw, 52px); box-shadow: 0 1px 0 rgba(30, 42, 51, .06), 0 40px 80px -30px rgba(20, 45, 80, .45), 0 12px 24px -12px rgba(20, 45, 80, .2); }
 .panel .shelf { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 40px 24px; }
 @media (max-width: 1000px) { .panel .shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -314,7 +317,7 @@ footer .small { grid-column: 1 / -1; border-top: 1px solid rgba(255, 255, 255, .
   .cast { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 900px) {
-  .buybar .btn .long { display: none; }
+  .buybar .btn .long, .shop .long { display: none; }
   .head .wrap, .head .wrap:has(.fan), .bookhead .wrap, .story, .split, .collband:nth-of-type(n) .wrap { grid-template-columns: minmax(0, 1fr); }
   .collband:nth-of-type(n) .fan, .fan { order: -1; }
   .fan.still:not(.sheets) { height: 260px; }
@@ -324,6 +327,9 @@ footer .small { grid-column: 1 / -1; border-top: 1px solid rgba(255, 255, 255, .
   .split .art img { transform: none; }
   footer .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   footer .about { grid-column: 1 / -1; }
+}
+@media (max-width: 800px) {
+  header.site .brand { font-size: 17px; }
 }
 @media (max-width: 760px) {
   .brand span { display: none; }
@@ -337,7 +343,6 @@ footer .small { grid-column: 1 / -1; border-top: 1px solid rgba(255, 255, 255, .
   .fmt .ic { width: 40px; height: 40px; }
   .fmt .go { grid-column: 1 / -1; justify-content: center; }
   .buybar .t { font-size: 17px; }
-  .shop .long { display: none; }
   nav a { padding: 10px 10px; font-size: 18px; }
   .cast { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .cast li:last-child:nth-child(odd) { grid-column: 1 / -1; }
