@@ -165,11 +165,13 @@ a:hover .book3d .inner, a.book3d:hover .inner { transform: rotateY(-6deg) rotate
 .slide { --x: 0; --s: 1; position: absolute; left: 50%; bottom: 0; width: min(300px, 40cqi); aspect-ratio: 4 / 5; transform: translateX(calc(-50% + var(--x) * 100%)) scale(var(--s)); transform-origin: 50% 100%; transition: transform 1s var(--ease), opacity 1s var(--ease), filter 1s; }
 .carousel.still:not(.sheets) .slide { width: clamp(160px, 17vw, 230px); }
 .carousel.sheets .slide { opacity: 1; filter: none; }
-.slide > img { width: 100%; height: 100%; object-fit: cover; border-radius: 2px 8px 8px 2px; box-shadow: 0 22px 40px -12px rgba(0, 0, 0, .55); }
+.slide > a { display: block; height: 100%; }
+.slide img { width: 100%; height: 100%; object-fit: cover; border-radius: 2px 8px 8px 2px; box-shadow: 0 22px 40px -12px rgba(0, 0, 0, .55); }
 .slide[data-pos="0"] { z-index: 3; }
 .slide[data-pos="1"], .slide[data-pos="-1"] { --s: .7; z-index: 2; opacity: .6; filter: saturate(.75); }
 .slide[data-pos="1"] { --x: .9; } .slide[data-pos="-1"] { --x: -.9; }
-.slide:not([data-pos="0"]):not([data-pos="1"]):not([data-pos="-1"]) { --s: .5; opacity: 0; }
+.slide:not([data-pos="0"]):not([data-pos="1"]):not([data-pos="-1"]) { --s: .5; opacity: 0; pointer-events: none; }
+.slide:not([data-pos="0"]):has(a:hover) { opacity: 1; filter: none; }
 .slide[data-pos^="-"]:not([data-pos="-1"]) { --x: -1.5; }
 .slide:not([data-pos^="-"]):not([data-pos="0"]):not([data-pos="1"]) { --x: 1.5; }
 .curve { display: block; width: 100%; height: clamp(40px, 6vw, 80px); margin-top: calc(-1 * clamp(40px, 6vw, 80px)); position: relative; z-index: 3; color: var(--snow); }
