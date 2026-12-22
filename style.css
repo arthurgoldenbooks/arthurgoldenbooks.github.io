@@ -9,7 +9,7 @@
   --gut: max(5vw, 16px);
   /* a faint paper grain, so the page feels printed rather than flat */
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --squiggle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12'%3E%3Cpath d='M2 8c8-6 16-6 24 0s16 6 24 0 16-6 24 0 16 6 24 0' fill='none' stroke='%23F2B544' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
+  --squiggle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 16'%3E%3Cpath d='M2 8c8-6 16-6 24 0s16 6 24 0 16-6 24 0 16 6 24 0' fill='none' stroke='%23F2B544' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 84px; }
@@ -28,7 +28,7 @@ p { margin: 0 0 1em; }
 .band.first { padding-top: 32px; padding-bottom: clamp(48px, 6vw, 80px); }
 .band.first:last-child { padding-bottom: clamp(56px, 7vw, 96px); }
 .band.mist { background: var(--mist) var(--grain); }
-.head-row h2::after, .points h2::after { content: ""; display: block; width: 96px; height: 12px; margin-top: 12px; background: var(--squiggle) no-repeat; }
+.head-row h2::after, .points h2::after { content: ""; display: block; width: 96px; height: 16px; margin-top: 12px; background: var(--squiggle) no-repeat; }
 .lead { font-size: clamp(20px, 1.7vw, 23px); line-height: 1.5; color: var(--soft); max-width: 34em; }
 .head-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 32px; margin-bottom: 40px; }
 .head-row h2 { margin: 0; }
@@ -137,11 +137,12 @@ a:hover .book3d .inner, a.book3d:hover .inner { transform: rotateY(-6deg) rotate
 
 /* the collections as full-width bands */
 .collband { position: relative; overflow: hidden; background: var(--theme); color: #fff; }
-.collband .wrap { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px 64px; align-items: center; padding-top: clamp(56px, 7vw, 96px); padding-bottom: clamp(56px, 7vw, 96px); }
+.collband .wrap { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr); gap: 40px 64px; align-items: center; padding-top: clamp(56px, 7vw, 96px); padding-bottom: clamp(56px, 7vw, 96px); }
 .collband h3 { color: #fff; font-size: clamp(40px, 4.6vw, 60px); }
 .collband p { color: rgba(255, 255, 255, .92); max-width: 30em; }
 .collband .count { margin: 4px 0 0; }
-.collband:nth-of-type(even) .fan { order: -1; }
+.collband:nth-of-type(even) .fan { order: -1; margin-left: var(--out); margin-right: 0; }
+.collband:nth-of-type(even) .wrap { grid-template-columns: minmax(0, 1.25fr) minmax(0, .9fr); }
 .collband .wrap > div:not(.fan) { position: relative; z-index: 4; }
 
 /* coloured tops of collection and book pages */
@@ -153,23 +154,27 @@ a:hover .book3d .inner, a.book3d:hover .inner { transform: rotateY(-6deg) rotate
 .head a { color: #fff; }
 .crumb { font-size: 17px; margin: 0 0 16px; color: #fff; }
 .crumb a { text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .6); text-underline-offset: 4px; }
-.fan { position: relative; height: clamp(250px, 30vw, 360px); container-type: inline-size; }
+/* the carousel reaches into the empty margin beside the page, so the books can be large */
+.fan { --out: calc(-1 * clamp(0px, (100vw - 1240px) / 2, 160px)); position: relative; height: clamp(250px, 30vw, 360px); margin-right: var(--out); container-type: inline-size; }
+.head .wrap:has(.fan) { grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr); }
+.fan:not(.still), .fan.sheets { height: auto; }
+.fan:not(.still)::before, .fan.sheets::before { content: ""; display: block; height: calc(min(230px, 25cqi) * 1.25); }
 /* the carousel: the middle book large, two on each side smaller and faded, the rest out of sight.
-   No two books overlap (the author asked for this in December 2026): four side books are all .6 of
+   No two books overlap (the author asked for this in December 2026): four side books are all .7 of
    the middle one (the author asked for one size), with a gap of .05 between, so all five need
-   3.6 widths, and a book is never wider than 27% of the carousel. --x is in the unscaled book's width. */
-.slide { --x: 0; --s: 1; position: absolute; left: 50%; bottom: 0; width: min(clamp(130px, 13vw, 180px), 27cqi); aspect-ratio: 4 / 5; transform: translateX(calc(-50% + var(--x) * 100%)) scale(var(--s)); transform-origin: 50% 100%; transition: transform 1s var(--ease), opacity 1s var(--ease), filter 1s; }
+   4 widths, and a book is never wider than 25% of the carousel. --x is in the unscaled book's width. */
+.slide { --x: 0; --s: 1; position: absolute; left: 50%; bottom: 0; width: min(230px, 25cqi); aspect-ratio: 4 / 5; transform: translateX(calc(-50% + var(--x) * 100%)) scale(var(--s)); transform-origin: 50% 100%; transition: transform 1s var(--ease), opacity 1s var(--ease), filter 1s; }
 .carousel.still:not(.sheets) .slide { width: clamp(160px, 17vw, 230px); }
 .carousel.sheets .slide { opacity: 1; filter: none; }
 .slide > img { width: 100%; height: 100%; object-fit: cover; border-radius: 2px 8px 8px 2px; box-shadow: 0 22px 40px -12px rgba(0, 0, 0, .55); }
 .slide[data-pos="0"] { z-index: 3; }
-.slide[data-pos="1"], .slide[data-pos="-1"] { --s: .6; z-index: 2; opacity: .6; filter: saturate(.75); }
-.slide[data-pos="2"], .slide[data-pos="-2"] { --s: .6; z-index: 1; opacity: .6; filter: saturate(.75); }
-.slide[data-pos="1"] { --x: .85; } .slide[data-pos="-1"] { --x: -.85; }
-.slide[data-pos="2"] { --x: 1.5; } .slide[data-pos="-2"] { --x: -1.5; }
+.slide[data-pos="1"], .slide[data-pos="-1"] { --s: .7; z-index: 2; opacity: .6; filter: saturate(.75); }
+.slide[data-pos="2"], .slide[data-pos="-2"] { --s: .7; z-index: 1; opacity: .6; filter: saturate(.75); }
+.slide[data-pos="1"] { --x: .9; } .slide[data-pos="-1"] { --x: -.9; }
+.slide[data-pos="2"] { --x: 1.65; } .slide[data-pos="-2"] { --x: -1.65; }
 .slide:not([data-pos="0"]):not([data-pos="1"]):not([data-pos="-1"]):not([data-pos="2"]):not([data-pos="-2"]) { --s: .5; opacity: 0; }
-.slide[data-pos^="-"]:not([data-pos="-1"]):not([data-pos="-2"]) { --x: -2.1; }
-.slide:not([data-pos^="-"]):not([data-pos="0"]):not([data-pos="1"]):not([data-pos="2"]) { --x: 2.1; }
+.slide[data-pos^="-"]:not([data-pos="-1"]):not([data-pos="-2"]) { --x: -2.3; }
+.slide:not([data-pos^="-"]):not([data-pos="0"]):not([data-pos="1"]):not([data-pos="2"]) { --x: 2.3; }
 .curve { display: block; width: 100%; height: clamp(40px, 6vw, 80px); margin-top: calc(-1 * clamp(40px, 6vw, 80px)); position: relative; z-index: 3; color: var(--snow); }
 
 /* book page */
@@ -303,8 +308,9 @@ footer .small { grid-column: 1 / -1; border-top: 1px solid rgba(255, 255, 255, .
 }
 @media (max-width: 900px) {
   .buybar .btn .long { display: none; }
-  .head .wrap, .bookhead .wrap, .story, .split, .collband .wrap { grid-template-columns: minmax(0, 1fr); }
-  .collband:nth-of-type(even) .fan, .fan { order: -1; height: 260px; }
+  .head .wrap, .head .wrap:has(.fan), .bookhead .wrap, .story, .split, .collband:nth-of-type(n) .wrap { grid-template-columns: minmax(0, 1fr); }
+  .collband:nth-of-type(n) .fan, .fan { order: -1; margin-inline: calc(-1 * var(--gut)); }
+  .fan.still:not(.sheets) { height: 260px; }
   .bookhead .book3d { max-width: 260px; }
   .split .art { max-width: 520px; margin: 0 auto 16%; }
   .split .art img + img { right: -2%; bottom: -14%; width: 42%; border-width: 6px; }
@@ -336,8 +342,6 @@ footer .small { grid-column: 1 / -1; border-top: 1px solid rgba(255, 255, 255, .
   .shelf, .panel .shelf { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 16px; }
   .shelf .title { font-size: 20px; }
   .panel .shelf li:nth-child(5) { display: none; }
-  .collband:nth-of-type(n) .fan.sheets { height: 150px; }
-  .fan.sheets .slide { width: min(92px, 27cqi); }
   .collband .wrap { gap: 24px; }
 }
 @media (prefers-reduced-motion: reduce) {
