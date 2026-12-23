@@ -5,6 +5,16 @@ document.documentElement.classList.add('js');
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  // "Coming soon" with a release week (data-week="2026-W53", weeks start on Monday) says how far off it is,
+  // from the visitor's own date; once the week is over it says only "Coming soon" again
+  const monday = (y, m, d) => { const t = new Date(Date.UTC(y, m, d)); return t.setUTCDate(t.getUTCDate() - (t.getUTCDay() + 6) % 7); };
+  const now = new Date(), thisWeek = monday(now.getFullYear(), now.getMonth(), now.getDate());
+  document.querySelectorAll('[data-week]').forEach(el => {
+    const [y, w] = el.dataset.week.split('-W').map(Number);
+    const n = Math.round((monday(y, 0, 4) - thisWeek) / 6048e5) + w - 1;   // 4 January is always in week 1
+    if (n >= 0) el.textContent = 'Coming soon ' + (n === 0 ? 'this week' : n === 1 ? 'next week' : 'in ' + n + ' weeks');
+  });
+
   // every link to Amazon goes to the visitor's own store, guessed from the time zone their device is set
   // to (nothing is looked up or sent). The menu in the footer changes it. Amazon.com for everywhere else.
   // India, Brazil and Mexico sell the Kindle edition but not KDP paperbacks, so those links stay on .com.
