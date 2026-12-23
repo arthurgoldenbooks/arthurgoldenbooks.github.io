@@ -72,6 +72,7 @@ body.dark-top header.site:not(.scrolled) :is(.brand, nav a) { color: #fff; }
 /* a soft blue wash over the sky keeps the white title and text readable */
 /* Meadowbrook, softly out of focus, so the family and the title stand in front of it */
 .hero .bg { position: absolute; inset: -12px; z-index: 0; background: url(/img/meadowbrook.webp) center 62% / cover no-repeat; filter: blur(3px) saturate(.9); }
+@media (max-width: 600px) { .hero .bg { background-image: url(/img/meadowbrook-small.webp); } }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(27, 70, 119, .62) 0%, rgba(36, 92, 152, .42) 36%, rgba(36, 92, 152, .22) 46%, rgba(36, 92, 152, 0) 56%, rgba(46, 96, 52, .18) 66%, rgba(34, 78, 42, .5) 100%); }
 .hero .wrap { position: relative; z-index: 2; padding-top: clamp(28px, 5vw, 64px); }
 .hero h1 { font-size: clamp(44px, 6.6vw, 92px); line-height: .98; color: #fff; text-shadow: 0 4px 0 #1B4677; margin: 0 auto .3em; max-width: 13em; }
@@ -184,7 +185,7 @@ a:hover .book3d .inner, a.book3d:hover .inner { transform: rotateY(-6deg) rotate
 .bookhead .book3d { max-width: 380px; width: 100%; justify-self: center; }
 /* labels: which collection and which book, counts. One style everywhere, never the main text */
 .tag { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 14px; border-radius: 999px; font: 17px/1.1 var(--display); text-decoration: none; margin-bottom: 16px; background: color-mix(in srgb, var(--theme) 13%, #fff); color: color-mix(in srgb, var(--theme) 78%, #000); }
-.head .tag, .collband .tag { background: rgba(255, 255, 255, .16); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35); }
+.head .tag, .collband .tag { background: rgba(255, 255, 255, .08); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .45); }
 a.tag:hover { box-shadow: inset 0 0 0 2px currentColor; }
 .tag.small { min-height: 28px; padding: 3px 12px; font-size: 16px; margin: 0; }
 .hook { font-size: clamp(21px, 1.9vw, 25px); line-height: 1.45; }
@@ -242,7 +243,7 @@ h3.group { font-size: clamp(26px, 2.4vw, 32px); margin: 56px 0 28px; color: var(
 .cast li:hover .pic::before { transform: translateX(-50%) scale(1.08); }
 /* each character at their true height next to Papa (`height` in site.json), standing on one floor */
 .cast img { position: relative; height: calc(96% * var(--h, 1)); width: auto; }
-.cast h3 { color: var(--c); margin: 18px 0 6px; }
+.cast h3 { color: color-mix(in srgb, var(--c) 85%, #000); margin: 18px 0 6px; }
 .cast p { margin: 0 auto; color: var(--soft); font-size: 18px; line-height: 1.5; max-width: 15em; }
 
 /* what the books are like */
@@ -278,7 +279,7 @@ h3.group { font-size: clamp(26px, 2.4vw, 32px); margin: 56px 0 28px; color: var(
 .finder button .n { font-size: 16px; color: var(--mute); }
 .finder button.later { border-style: dashed; }
 .finder button[aria-pressed="true"] { background: var(--theme, var(--ink)); border-color: var(--theme, var(--ink)); border-style: solid; color: #fff; }
-.finder button[aria-pressed="true"] .n { color: #fff; opacity: .85; }
+.finder button[aria-pressed="true"] .n { color: #fff; }
 .finder button[aria-pressed="true"] .dot { background: #fff; }
 .finder .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid var(--line); padding-top: 14px; }
 .finder .count { font: 21px/1 var(--display); margin: 0; }
@@ -304,7 +305,7 @@ h3.group { font-size: clamp(26px, 2.4vw, 32px); margin: 56px 0 28px; color: var(
 footer { background: var(--ink); color: #D5DCE2; padding: 72px 0 40px; font-size: 18px; }
 footer .wrap { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); gap: 32px 48px; }
 footer .brand { color: var(--gold); margin-bottom: 12px; }
-footer h4 { margin: 0 0 12px; font-size: 22px; color: #fff; }
+footer h2 { margin: 0 0 12px; font-size: 22px; color: #fff; }
 footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 footer a { color: #D5DCE2; text-decoration: none; }
 footer a:hover { color: #fff; text-decoration: underline; }
