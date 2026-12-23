@@ -29,7 +29,8 @@ document.documentElement.classList.add('js');
     'ca': 'America/Toronto America/Vancouver America/Edmonton America/Winnipeg America/Halifax America/St_Johns America/Regina America/Montreal America/Moncton America/Whitehorse America/Yellowknife America/Iqaluit America/Glace_Bay America/Goose_Bay America/Thunder_Bay America/Nipigon America/Rainy_River America/Rankin_Inlet America/Resolute America/Cambridge_Bay America/Inuvik America/Dawson America/Dawson_Creek America/Fort_Nelson America/Creston America/Swift_Current America/Atikokan America/Blanc-Sablon'
   };
   const noPaper = ['in', 'com.br', 'com.mx'];
-  const picker = document.querySelector('#store'), links = document.querySelectorAll('a[href^="https://www.amazon.com/"]');
+  // The author page (/author/) exists on Amazon.com only, so its link never changes.
+  const picker = document.querySelector('#store'), links = document.querySelectorAll('a[href^="https://www.amazon.com/"]:not([href*="/author/"])');
   const paths = [...links].map(a => a.href.slice('https://www.amazon.com'.length));
   const toStore = s => links.forEach((a, i) => {
     a.href = 'https://www.amazon.' + (noPaper.includes(s) && 'paper' in a.dataset ? 'com' : s) + paths[i];
