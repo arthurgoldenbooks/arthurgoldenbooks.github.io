@@ -1,6 +1,6 @@
-@font-face { font-family: Chewy; src: url(/fonts/Chewy-Regular.ttf); font-display: swap; }
-@font-face { font-family: Garamond; src: url(/fonts/EBGaramond-Regular.ttf); font-display: swap; }
-@font-face { font-family: Garamond; src: url(/fonts/EBGaramond-Italic.ttf); font-style: italic; font-display: swap; }
+@font-face { font-family: Chewy; src: url(/fonts/Chewy-Regular.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Garamond; src: url(/fonts/EBGaramond-Regular.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Garamond; src: url(/fonts/EBGaramond-Italic.woff2) format("woff2"); font-style: italic; font-display: swap; }
 :root {
   --snow: #FBFAF7; --mist: #EDF2F6; --ink: #1E2A33; --soft: #4A5763; --mute: #56626D; --line: #DCE3E9;
   --gold: #F2B544; --gold-deep: #B97A12; --blue: #2F6FB3; --theme: var(--blue);
