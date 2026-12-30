@@ -297,6 +297,10 @@ a.pup { color: inherit; }
 .tonight h3 a { color: inherit; text-decoration: none; }
 .tonight h3 a:hover { text-decoration: underline; }
 .tonight p { font-size: 20px; margin: 0; }
+.tonight h3 + p:has(> a) { margin-bottom: 8px; }
+.story .text h2.suits { margin-top: 48px; }
+.qa p:has(+ .links) { margin-bottom: 8px; }
+.qa .links { list-style: none; margin: 0 0 32px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 20px; }
 @media (max-width: 1000px) { .tonight { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 480px) { .tonight li { grid-template-columns: 110px minmax(0, 1fr); gap: 18px; } }
 /* the finder on the books page */
